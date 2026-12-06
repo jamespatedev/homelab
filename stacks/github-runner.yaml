@@ -1,5 +1,5 @@
 services:
-  # benchwarmer (github.com/jamesfpate/benchwarmer): self-hosted GitHub Actions runners for the PRIVATE repos only
+  # benchwarmer (github.com/jamespatedev/benchwarmer): self-hosted GitHub Actions runners for the PRIVATE repos only
   # (never a public one: anyone who can open a pull request there could run code here; benchwarmer refuses them).
   # Keeps `warm` idle runners per repo and starts more while jobs are queued, each a just-in-time runner in a fresh
   # container (GitHub's actions-runner image) that takes one job and is gone. It runs the Linux jobs (Android,
@@ -10,7 +10,7 @@ services:
   # GH_RUNNER_TOKEN in the server .env: fine-grained token, the listed repos only, Administration read/write
   # (register runners) and Actions read (queued jobs).
   benchwarmer:
-    image: ghcr.io/jamesfpate/benchwarmer:main
+    image: ghcr.io/jamespatedev/benchwarmer:main
     container_name: benchwarmer
     restart: unless-stopped
     environment:

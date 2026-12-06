@@ -20,7 +20,7 @@ tags = ["homelab"]
 [stack.config]
 server = "Unraid"
 project_name = "proxy"
-repo = "jamesfpate/homelab"
+repo = "jamespatedev/homelab"
 branch = "main"
 file_paths = ["stacks/proxy.yaml"]
 additional_env_files = [{ path = "/mnt/user/appdata/env/.env", track = false }]
@@ -32,7 +32,7 @@ tags = ["homelab"]
 [stack.config]
 server = "Unraid"
 project_name = "core"
-repo = "jamesfpate/homelab"
+repo = "jamespatedev/homelab"
 branch = "main"
 file_paths = ["stacks/core.yaml"]
 additional_env_files = [{ path = "/mnt/user/appdata/env/.env", track = false }]
@@ -44,7 +44,7 @@ tags = ["homelab"]
 [stack.config]
 server = "Unraid"
 project_name = "home"
-repo = "jamesfpate/homelab"
+repo = "jamespatedev/homelab"
 branch = "main"
 file_paths = ["stacks/home.yaml"]
 additional_env_files = [{ path = "/mnt/user/appdata/env/.env", track = false }]
@@ -56,7 +56,7 @@ tags = ["homelab"]
 [stack.config]
 server = "Unraid"
 project_name = "media"
-repo = "jamesfpate/homelab"
+repo = "jamespatedev/homelab"
 branch = "main"
 file_paths = ["stacks/media.yaml"]
 additional_env_files = [{ path = "/mnt/user/appdata/env/.env", track = false }]
@@ -68,7 +68,7 @@ tags = ["homelab"]
 [stack.config]
 server = "Unraid"
 project_name = "ash"
-repo = "jamesfpate/homelab"
+repo = "jamespatedev/homelab"
 branch = "main"
 file_paths = ["stacks/ash.yaml"]
 additional_env_files = [{ path = "/mnt/user/appdata/env/.env", track = false }]
@@ -82,11 +82,11 @@ tags = ["homelab"]
 [stack.config]
 server = "Unraid"
 project_name = "winnow-site"
-repo = "jamesfpate/homelab"
+repo = "jamespatedev/homelab"
 branch = "main"
 file_paths = ["stacks/winnow-site.yaml"]
 additional_env_files = [{ path = "/mnt/user/appdata/env/.env", track = false }]
-registry_provider = "ghcr.io" # ghcr.io/jamesfpate/winnow-site, built by jamesfpate/winnow's Site workflow
+registry_provider = "ghcr.io" # ghcr.io/jamespatedev/winnow-site, built by jamespatedev/winnow's Site workflow
 registry_account = "jamesfpate"
 auto_update = true
 
@@ -96,7 +96,7 @@ tags = ["homelab"]
 [stack.config]
 server = "Unraid"
 project_name = "github-runner"
-repo = "jamesfpate/homelab"
+repo = "jamespatedev/homelab"
 branch = "main"
 file_paths = ["stacks/github-runner.yaml"]
 additional_env_files = [{ path = "/mnt/user/appdata/env/.env", track = false }]
@@ -108,7 +108,7 @@ tags = ["homelab"]
 [stack.config]
 server = "Unraid"
 project_name = "fusion"
-repo = "jamesfpate/homelab"
+repo = "jamespatedev/homelab"
 branch = "main"
 file_paths = ["stacks/fusion.yaml"]
 additional_env_files = [{ path = "/mnt/user/appdata/env/.env", track = false }]
@@ -121,7 +121,7 @@ tags = ["homelab"]
 [stack.config]
 server = "Unraid"
 project_name = "ai"
-repo = "jamesfpate/homelab"
+repo = "jamespatedev/homelab"
 branch = "main"
 file_paths = ["stacks/ai.yaml"]
 additional_env_files = [{ path = "/mnt/user/appdata/env/.env", track = false }]
@@ -134,7 +134,7 @@ after = ["ai"] # joins the voice network created by the ai stack
 [stack.config]
 server = "Unraid"
 project_name = "chat"
-repo = "jamesfpate/homelab"
+repo = "jamespatedev/homelab"
 branch = "main"
 file_paths = ["stacks/chat.yaml"]
 additional_env_files = [{ path = "/mnt/user/appdata/env/.env", track = false }]
@@ -146,7 +146,7 @@ tags = ["homelab"]
 [stack.config]
 server = "Unraid"
 project_name = "music"
-repo = "jamesfpate/homelab"
+repo = "jamespatedev/homelab"
 branch = "main"
 file_paths = ["stacks/music.yaml"]
 additional_env_files = [{ path = "/mnt/user/appdata/env/.env", track = false }]
@@ -158,7 +158,7 @@ tags = ["homelab"]
 [stack.config]
 server = "Unraid"
 project_name = "typing"
-repo = "jamesfpate/homelab"
+repo = "jamespatedev/homelab"
 branch = "main"
 file_paths = ["stacks/typing.yaml"]
 additional_env_files = [{ path = "/mnt/user/appdata/env/.env", track = false }]
@@ -170,7 +170,7 @@ tags = ["homelab"]
 [stack.config]
 server = "Unraid"
 project_name = "photos"
-repo = "jamesfpate/homelab"
+repo = "jamespatedev/homelab"
 branch = "main"
 file_paths = ["stacks/photos.yaml"]
 additional_env_files = [{ path = "/mnt/user/appdata/env/.env", track = false }]

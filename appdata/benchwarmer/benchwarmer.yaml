@@ -1,7 +1,7 @@
 # benchwarmer (stacks/github-runner.yaml): self-hosted runners for the private repos' Linux jobs. Copy to
 # /mnt/user/appdata/benchwarmer/benchwarmer.yaml. Private repos only: never list a public one (benchwarmer refuses
 # them anyway). A new private app: add a line here and add the repo to the GH_RUNNER_TOKEN token.
-owner: jamesfpate
+owner: jamespatedev
 repos:
   winnow-desktop: { warm: 2, max: 5 }
 max_total: 6

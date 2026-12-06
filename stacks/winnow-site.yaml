@@ -4,10 +4,10 @@ networks:
 
 services:
   # Winnow's website (winnow.jamespate.dev), public through the Cloudflare tunnel like Seerr: the tunnel's public
-  # hostname points straight at http://192.168.60.72, not Traefik. Static nginx; source is site/ in jamesfpate/winnow,
-  # whose CI pushes ghcr.io/jamesfpate/winnow-site:latest (picked up at the 03:00 auto-update).
+  # hostname points straight at http://192.168.60.72, not Traefik. Static nginx; source is site/ in jamespatedev/winnow,
+  # whose CI pushes ghcr.io/jamespatedev/winnow-site:latest (picked up at the 03:00 auto-update).
   winnow-site:
-    image: ghcr.io/jamesfpate/winnow-site:latest
+    image: ghcr.io/jamespatedev/winnow-site:latest
     container_name: winnow-site
     restart: unless-stopped
     read_only: true

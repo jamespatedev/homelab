@@ -5,11 +5,11 @@ networks:
 
 services:
   # Part Bench: parametric CAD in the browser (replicad/OpenCascade), internal only (no Cloudflare tunnel route).
-  # Source + image build live in the private jamesfpate/fusion repo; GitHub Actions publishes ghcr.io/jamesfpate/fusion
+  # Source + image build live in the private jamespatedev/fusion repo; GitHub Actions publishes ghcr.io/jamespatedev/fusion
   # and Komodo pulls it with the ghcr.io registry account. The tag is pinned to a commit: bump it here to roll out
   # (Deploy on push redeploys within ~5 min).
   fusion:
-    image: ghcr.io/jamesfpate/fusion:fd8f42281cc1b932c44fc123e72ea7f07809a5fb
+    image: ghcr.io/jamespatedev/fusion:fd8f42281cc1b932c44fc123e72ea7f07809a5fb
     container_name: fusion
     restart: unless-stopped
     networks:

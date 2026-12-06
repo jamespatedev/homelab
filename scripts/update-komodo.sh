@@ -7,7 +7,7 @@
 # Global Auto Update). Safe to run by hand.
 set -euo pipefail
 
-REPO_FILE=https://raw.githubusercontent.com/jamesfpate/homelab/main/compose/infra.yaml
+REPO_FILE=https://raw.githubusercontent.com/jamespatedev/homelab/main/compose/infra.yaml
 ENV_FILE=/mnt/user/appdata/env/.env
 
 # Find the Compose Manager project from the running container instead of hardcoding paths.

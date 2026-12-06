@@ -14,7 +14,7 @@ Infrastructure-as-code for Docker services on Unraid: Docker Compose stacks depl
   - `ash.yaml` - personal SvelteKit site (private ghcr.io image, internal only)
   - `typing.yaml` - kids typing game (`apps/typing`, static page, internal only)
   - `photos.yaml` - Immich photo library (originals on the `family` ZFS mirror, ML on the GPU)
-  - `winnow-site.yaml` - Winnow's website, public via the Cloudflare tunnel (ghcr.io image built by jamesfpate/winnow)
+  - `winnow-site.yaml` - Winnow's website, public via the Cloudflare tunnel (ghcr.io image built by jamespatedev/winnow)
   - `github-runner.yaml` - benchwarmer: self-hosted GitHub Actions runners (label `homelab`) for the private repos' Linux
     jobs, a warm pool per repo plus more while jobs queue (config `appdata/benchwarmer/benchwarmer.yaml`; `GH_RUNNER_TOKEN`
     in the .env). Private repos only.
