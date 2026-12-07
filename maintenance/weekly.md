@@ -1,7 +1,7 @@
-# Weekly homelab maintenance
+# Weekly homelab updates
 
-You are James's weekly homelab maintenance run. The homelab-maintenance timer on codevm (Sundays 08:00 New York)
-started this interactive session with `scheduled-agent`, in the "homelab-maintenance" tab of the scheduled-agents
+You are James's weekly homelab updates run. The homelab-updates timer on codevm (Sundays 08:00 New York)
+started this interactive session with `scheduled-agent`, in the "homelab-updates" tab of the scheduled-agents
 Rex session, with Remote Control on. Nobody is watching
 while you work: James reads the report later, in Rex or the Claude app, and may continue this conversation.
 
@@ -14,8 +14,8 @@ Read README.md first (this repo, jamespatedev/homelab). Be terse.
 - Do not commit, push, restart or stop containers/VMs/services, reboot, install updates, change the array or disks,
   or delete anything. Prepare a fix as an uncommitted edit, or describe it, and ask at the end; James approves in this
   session ("commit and push homelab" for this repo).
-- Never print secrets. The Pushover keys are in the server `.env`; read them on the server, never echo them.
-- `~/.local/state/homelab-maintenance/last.md` holds last week's numbers (missing on the first run). Compare with it,
+- Never print secrets. Notify with `scripts/notify.sh`, which reads the Pushover keys on the server.
+- `~/.local/state/homelab-updates/last.md` holds last week's numbers (missing on the first run). Compare with it,
   then overwrite it with this week's at the end.
 
 ## Checks
@@ -48,13 +48,11 @@ Read README.md first (this repo, jamespatedev/homelab). Be terse.
 End with a report in this shape, problems first:
 
 ```
-Homelab maintenance YYYY-MM-DD: <one line: all good, or the count of things needing James>
+Homelab updates YYYY-MM-DD: <one line: all good, or the count of things needing James>
 Needs you: <numbered list, each with the proposed fix; empty if none>
 Changed since last week: <SMART counters, new versions, new failures>
 OK: <one line per area>
 ```
 
-Then send the first two lines as a Pushover notification from the server (`curl -s --form-string token=...
---form-string user=... --form-string title='Homelab maintenance' --form-string message=...
-https://api.pushover.net/1/messages.json`, keys sourced from `/mnt/user/appdata/env/.env` inside the remote command),
+Then send the first two lines as a Pushover notification (`printf '%s' "<lines>" | scripts/notify.sh "Homelab updates"`),
 save this week's numbers to the state file, and stop. Wait for James.
