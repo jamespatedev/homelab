@@ -47,11 +47,11 @@ x-ping: &ping
     - type: pushover
 
 endpoints:
-  # Traefik certificate (one wildcard cert covers every name); Traefik renews 30 days out, so 14 days left means renewal is failing.
+  # Traefik certificate (one wildcard cert covers every name); Traefik renews 30 days out, so 14 days left means renewal is failing. Hourly, so a check that lands during a reboot clears within the hour.
   - name: certificate
     group: infra
     url: "https://traefik.${DOMAIN}"
-    interval: 6h
+    interval: 1h
     conditions:
       - "[CERTIFICATE_EXPIRATION] > 336h"
     alerts:
