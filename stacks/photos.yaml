@@ -60,6 +60,22 @@ services:
     volumes:
       - /mnt/user/appdata/immich/model-cache:/cache
 
+  people-albums: # one album per named person, matching face tagging (adds and removes), every 15 min: apps/people-albums
+    build: ../apps/people-albums
+    image: people-albums:local
+    pull_policy: build
+    container_name: immich_people_albums
+    restart: unless-stopped
+    networks:
+      - immich
+    environment:
+      - TZ=${TZ}
+      - IMMICH_URL=http://immich_server:2283
+      - IMMICH_API_KEY=${IMMICH_PEOPLE_API_KEY} # admin's key: person.read, asset.read, album.*, albumAsset.create/delete
+      - INTERVAL_S=900
+    depends_on:
+      - immich-server
+
   redis:
     image: docker.io/valkey/valkey:9@sha256:418652cfb58ef879d4978c33553735d7147016032d5aefaa14c828e611eb9dfd
     container_name: immich_redis

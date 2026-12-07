@@ -13,7 +13,7 @@ Infrastructure-as-code for Docker services on Unraid: Docker Compose stacks depl
   - `chat.yaml` - Open WebUI (uses Ollama + Chatterbox/Kokoro)
   - `ash.yaml` - personal SvelteKit site (private ghcr.io image, internal only)
   - `typing.yaml` - kids typing game (`apps/typing`, static page, internal only)
-  - `photos.yaml` - Immich photo library (originals on the `family` ZFS mirror, ML on the GPU)
+  - `photos.yaml` - Immich photo library (originals on the `family` ZFS mirror, ML on the GPU); `people-albums` keeps one album per named person in sync with face tagging (`apps/people-albums`, key `IMMICH_PEOPLE_API_KEY`)
   - `winnow-site.yaml` - Winnow's website, public via the Cloudflare tunnel (ghcr.io image built by jamespatedev/winnow)
   - `github-runner.yaml` - benchwarmer: self-hosted GitHub Actions runners (label `homelab`) for the private repos' Linux
     jobs, a warm pool per repo plus more while jobs queue (config `appdata/benchwarmer/benchwarmer.yaml`; `GH_RUNNER_TOKEN`
@@ -128,7 +128,7 @@ Validate a stack: `docker compose -f stacks/<stack>.yaml config`
 192.168.1.53 - Kokoro text-to-speech (Wyoming :10300, CPU)  
 192.168.1.54 - chat.domain.com  
 192.168.1.42:9120 - Komodo - komodo.domain.com  
-192.168.60.3 - Cloudflare Tunnel (public: request.domain.com -> Seerr, winnow.domain.com -> Winnow site)  
+192.168.60.3 - Cloudflare Tunnel (public: request.domain.com -> Seerr, winnow.domain.com and winnow.photos -> Winnow site)  
 192.168.60.61 - Prowlarr - indexer.domain.com  
 192.168.60.62 - Sonarr - tv.domain.com  
 192.168.60.63 - Radarr - movies.domain.com  
@@ -139,7 +139,7 @@ Validate a stack: `docker compose -f stacks/<stack>.yaml config`
 192.168.60.68 - Lidarr - albums.domain.com  
 192.168.60.69 - gluetun + slskd (phase 2) - soulseek.domain.com  
 192.168.60.71 - musicflow (phase 2, no UI)  
-192.168.60.72 - Winnow website (public via tunnel) - winnow.domain.com  
+192.168.60.72 - Winnow website (public via tunnel) - winnow.photos (own zone; mail at Fastmail), winnow.domain.com  
 
 ## Music
 Self-hosted replacement for Spotify discovery, with offline listening on Android. Status: **phase 1** (library + playback).
