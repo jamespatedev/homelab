@@ -1,0 +1,2 @@
+# Containers incident-watch.sh never treats as a problem, one name per line (for ones that are expected to stop,
+# crash or be unhealthy).

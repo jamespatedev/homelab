@@ -23,7 +23,9 @@ Read README.md first (this repo, jamespatedev/homelab). Be terse.
 1. **GitHub Actions runners** (jamespatedev/winnow-desktop; `gh api repos/jamespatedev/winnow-desktop/actions/runners`):
    every runner online. benchwarmer: container healthy, `docker logs --since 168h benchwarmer` errors summarized.
    windows-runner VM: running, its `actions.runner.*` service Running, Windows UTC within a minute of real UTC
-   (`scripts/vm-exec.sh`). mac-runner: online.
+   (`scripts/vm-exec.sh`). mac-runner: online. runner-watch (`scripts/runner-watch.sh`, User Scripts every 15 min,
+   Pushover when a runner stays offline) is still scheduled and ran recently: `/mnt/user/appdata/runner-watch/prev`
+   modified within the last 30 minutes.
 2. **Versions behind**:
    - GitHub runner: latest `actions/runner` release vs the `image` benchwarmer uses (`appdata/benchwarmer/benchwarmer.yaml`,
      else benchwarmer's default in github.com/jamespatedev/benchwarmer `config.go`). GitHub stops accepting old
@@ -41,7 +43,20 @@ Read README.md first (this repo, jamespatedev/homelab). Be terse.
 4. **Containers and services**: containers that are unhealthy, restarting, or exited unexpectedly; Komodo stacks whose
    last deploy failed if visible; Gatus endpoints failing now (`http://192.168.1.7:8080/api/v1/endpoints/statuses`).
    Docker disk use (`docker system df`).
-5. **Certificates and domains**: Traefik cert expiry for jamespate.dev (should be over 14 days); winnow.photos up.
+5. **Certificates**: Traefik cert expiry for jamespate.dev (should be over 14 days); winnow.photos up.
+6. **Domains and Cloudflare**:
+   - Registration expiry of jamespate.dev, jamespate.net, verai.com (Namecheap) and winnow.photos (Cloudflare
+     Registrar), from public RDAP (`curl -sL https://rdap.org/domain/<domain>`, the `expiration` event). Flag any under
+     60 days: auto-renew may have failed (an expired card).
+   - Traefik's Cloudflare DNS token (`CF_DNS_API_TOKEN` in the server .env; it renews the wildcard cert): verify it on
+     the server with `https://api.cloudflare.com/client/v4/user/tokens/verify`, never printing it. Flag if not active
+     or expiring within 30 days.
+   - The Cloudflare tunnel: `cloudflared` running and connected (its recent logs).
+   - DNS from public resolvers (`dig @1.1.1.1`): a `*.jamespate.dev` name resolves to 192.168.1.2; winnow.photos
+     resolves.
+   - If the Cloudflare tools are available in this session: the `winnow-license` Worker's errors over the last 7 days,
+     and that its secrets STRIPE_KEY, SIGNING_KEY, STRIPE_WEBHOOK_SECRET, RESEND_KEY still exist (names only). Read
+     only: never change Worker settings (a settings change once dropped a secret).
 
 ## Report
 
