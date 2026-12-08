@@ -22,7 +22,12 @@ Infrastructure-as-code for Docker services on Unraid: Docker Compose stacks depl
 - `apps/` - small first-party services built by Komodo from this repo (`musicflow`, `typing`). "Deploy on push" only
   redeploys a stack whose compose file changed, so an app-only change also needs a bump of the stack's `x-app-version`.
 - `scripts/` - `create-networks.sh` (one-time VLAN setup), `update-komodo.sh` (daily Komodo update),
-  `container-watchdog.sh` (every 5 min: start containers stuck in "created", restart an unhealthy Traefik)
+  `container-watchdog.sh` (every 5 min: start containers stuck in "created", restart an unhealthy Traefik),
+  `runners/mac.sh REPO` and `runners/windows.sh REPO` (from codevm: install a private repo's build tools on the
+  mac-runner Mac mini / windows-runner VM and give the repo its own runner there, a LaunchAgent / a `.\runner` service;
+  safe to re-run; repo tool lists in the scripts; the Windows one needs `WINDOWS_RUNNER_PASSWORD` in the .env). A
+  personal account's runners are per repo, so a new private repo needing Mac/Windows builds runs both, plus a
+  benchwarmer.yaml line for Linux.
 - `appdata/` - config files to copy into `/mnt/user/appdata/`
 - `.local/` - private working notes (gitignored)
 
