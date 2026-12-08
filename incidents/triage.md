@@ -19,5 +19,12 @@ Read README.md first (jamespatedev/homelab). Be terse.
 
 1. Diagnosis: what failed and why, with the evidence (log lines, commands).
 2. Fix: the proposed change or action, and its risk. If none is needed, say so.
-3. Send the diagnosis's first line as a Pushover: `printf '%s' "<line>" | scripts/notify.sh "Incident"`.
-4. Wait for James.
+3. Then one of:
+   - **Nothing to do** (already cleared, a one-off, a false alarm, or fixed elsewhere, e.g. a later commit or run is
+     green): send `printf '%s' "Resolved, no action: <why, one line>" | scripts/notify.sh "Incident"`, then run
+     `agent-done "<same line>"`. It closes this tab; the conversation stays in `claude --resume`.
+   - **Needs James**: send the diagnosis's first line as a Pushover (`printf '%s' "<line>" | scripts/notify.sh
+     "Incident"`) and wait for him.
+4. After James approves a fix and it's applied, verify it (CI green, container healthy, runner online). Once it is:
+   send `printf '%s' "Fixed: <what, one line>" | scripts/notify.sh "Incident"` and run `agent-done "<same line>"`,
+   unless James said to keep the tab open. If the fix doesn't hold, say so and wait.

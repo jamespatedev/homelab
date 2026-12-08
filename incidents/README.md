@@ -4,6 +4,9 @@
 is worth a look it starts a triage agent: an interactive Claude Code session in an `incident-<key>` tab of the
 `scheduled-agents` Rex session, with Remote Control on and `triage.md` plus the incident's details as its first
 message. The agent investigates read-only, proposes a fix, sends a Pushover and waits; James approves fixes there.
+When there's nothing to do (already cleared, a one-off, a false alarm) or once an approved fix is verified, it sends a
+"Resolved"/"Fixed" Pushover and closes its own tab with `agent-done` (dotfiles; logs to
+`~/.local/state/scheduled-agents/done.log`; the conversation stays in `claude --resume`).
 
 | Problem | Escalates after |
 | --- | --- |
