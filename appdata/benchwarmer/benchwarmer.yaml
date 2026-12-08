@@ -4,6 +4,7 @@
 owner: jamespatedev
 repos:
   winnow-desktop: { warm: 2, max: 5 }
+  abyssal: { warm: 1, max: 3 }
 max_total: 6
 labels: [homelab]
 # Same path inside and out: runners' work folders, which containers that jobs start mount by path.
