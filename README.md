@@ -121,6 +121,7 @@ Validate a stack: `docker compose -f stacks/<stack>.yaml config`
 192.168.1.27 - musicflow dashboard (inbox by source, keep rates) - inbox.domain.com  
 192.168.1.29 - fusion (Part Bench parametric CAD, internal only) - fusion.domain.com  
 192.168.1.40 / 192.168.40.40 - Home Assistant - ha.domain.com  
+192.168.1.30 - abyssal ClickHouse (crawl data; native :9000, HTTP :8123; LAN/VPN only, no Traefik route; stack from the private jamespatedev/abyssal repo)  
 192.168.1.31 / 192.168.40.31 - Mosquitto MQTT (HA <-> AWTRIX clock; MQTT_USER/MQTT_PASS in .env)  
 192.168.1.32 - mta-trains (Q at Beverley Rd -> MQTT)  
 192.168.1.33 - mta-trains-f (F at Church Av -> MQTT)  

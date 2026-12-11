@@ -89,6 +89,7 @@ endpoints:
 
   - { name: mqtt, group: home, url: "tcp://192.168.1.31:1883", <<: *tcp }
   - { name: postgres, group: infra, url: "tcp://192.168.1.13:5432", <<: *tcp }
+  - { name: abyssal clickhouse, group: infra, url: "http://192.168.1.30:8123/ping", <<: *web }
   - { name: whisper, group: voice, url: "tcp://192.168.1.50:10300", <<: *tcp }
   - { name: chatterbox, group: voice, url: "tcp://192.168.1.51:10300", <<: *tcp }
   - { name: ollama, group: voice, url: "tcp://192.168.1.52:11434", <<: *tcp }

@@ -116,6 +116,23 @@ registry_provider = "ghcr.io" # private image: uses the ghcr.io registry account
 registry_account = "jamesfpate"
 
 [[stack]]
+name = "abyssal"
+tags = ["homelab"]
+[stack.config]
+server = "Unraid"
+project_name = "abyssal"
+# Compose and ClickHouse config live in the private jamespatedev/abyssal repo (deploy/homelab/), so Komodo
+# clones it with the "jamespatedev" GitHub git account (a read-only token, set up in the Komodo UI).
+# "Deploy on push" polls every stack's repo, so no webhook is needed.
+git_provider = "github.com"
+git_account = "jamespatedev"
+repo = "jamespatedev/abyssal"
+branch = "main"
+file_paths = ["deploy/homelab/compose.yaml"]
+additional_env_files = [{ path = "/mnt/user/appdata/env/.env", track = false }]
+auto_update = true
+
+[[stack]]
 name = "ai"
 tags = ["homelab"]
 [stack.config]
