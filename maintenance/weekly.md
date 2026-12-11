@@ -11,9 +11,18 @@ Read README.md first (this repo, jamespatedev/homelab). Be terse.
 
 - Read-only checks are fine everywhere (codevm, `ssh root@homelab.home`, `scripts/vm-exec.sh` for the Windows VM,
   `gh api`).
-- Do not commit, push, restart or stop containers/VMs/services, reboot, install updates, change the array or disks,
-  or delete anything. Prepare a fix as an uncommitted edit, or describe it, and ask at the end; James approves in this
-  session ("commit and push homelab" for this repo).
+- **Version bumps: do them.** James's standing permission: apply any version bump in check 2 that looks fine,
+  test it, then commit, push and merge it as him with no review (no AI attribution lines). Same cooldown as the
+  repo-updates agent (dotfiles `scheduled-agents/repo-updates.md`): a release at least 7 days old, 14 for a major,
+  2 for a security fix. Work in a fresh clone under `~/.cache/scheduled-agents/homelab-updates/<repo>`, never in
+  `~/github`. Changes in repos with CI go through a pull request merged when all checks pass
+  (`gh pr merge --squash --delete-branch`); if CI fails and the fix isn't a small part of the upgrade, leave the pull
+  request open and report it. A bump that needs more than mechanical code changes is a design decision: report it
+  instead. If the permission checks refuse a commit, push or merge, report it with the exact command; don't work
+  around them.
+- Everything else stays read-only: do not restart or stop containers/VMs/services, reboot, install Unraid OS or
+  plugin updates, change the array or disks, or delete anything. Prepare a fix as an uncommitted edit, or describe
+  it, and ask at the end; James approves in this session ("commit and push homelab" for this repo).
 - Never print secrets. Notify with `scripts/notify.sh`, which reads the Pushover keys on the server.
 - `~/.local/state/homelab-updates/last.md` holds last week's numbers (missing on the first run). Compare with it,
   then overwrite it with this week's at the end.
@@ -28,12 +37,14 @@ Read README.md first (this repo, jamespatedev/homelab). Be terse.
    modified within the last 30 minutes.
 2. **Versions behind**:
    - GitHub runner: latest `actions/runner` release vs the `image` benchwarmer uses (`appdata/benchwarmer/benchwarmer.yaml`,
-     else benchwarmer's default in github.com/jamespatedev/benchwarmer `config.go`). GitHub stops accepting old
-     runners, so flag anything more than one minor behind.
+     else benchwarmer's `defaultImage` in jamespatedev/benchwarmer `config.go`). GitHub stops accepting old runners.
+     Behind: bump it where it's set (benchwarmer's pull request needs its tests and image build green; Komodo's 03:00
+     auto-update deploys `:main`). The next run checks benchwarmer's runners came up on the new image.
    - Flutter: newest stable (`https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json`) vs
      the last line of jamespatedev/flutter-android `versions`, and vs `flutter-version` in winnow-desktop's workflows.
-     A new stable: propose adding it to flutter-android (its workflow tests the image before publishing). Moving
-     Winnow is a report item only (it can need code changes).
+     A new stable past the cooldown: add it to flutter-android (its workflow tests the image before publishing) and
+     wait for that image to publish. Then move winnow-desktop's `flutter-version` to it in a pull request, merged
+     when CI passes; if it needs code changes beyond analyzer fixes, report it instead.
    - Unraid OS and plugins: current version and whether updates are available.
 3. **Disks** (`smartctl` on every disk, `/var/local/emhttp/disks.ini`): health, and any change since last week in
    reallocated, pending, uncorrectable or CRC counts (a change is the headline of the report). Temperatures now, and
@@ -65,6 +76,7 @@ End with a report in this shape, problems first:
 ```
 Homelab updates YYYY-MM-DD: <one line: all good, or the count of things needing James>
 Needs you: <numbered list, each with the proposed fix; empty if none>
+Landed: <each version bump: repo, old -> new, commit or pull request link>
 Changed since last week: <SMART counters, new versions, new failures>
 OK: <one line per area>
 ```
