@@ -222,7 +222,7 @@ services:
   
   lidarr: #music albums (Usenet via Prowlarr + sabnzbd; Soulseek via Tubifarry plugin in phase 2)
     # Nightly is required for plugins (Tubifarry). Pinned so the 03:00 auto-update can't pull untested nightlies.
-    image: lscr.io/linuxserver/lidarr:nightly-3.1.6.5078-ls218@sha256:564dc9c929f605746bdbe342fe10ac38dd94f47aa38c283df50ec8eb68b6f3db@sha256:564dc9c929f605746bdbe342fe10ac38dd94f47aa38c283df50ec8eb68b6f3db
+    image: lscr.io/linuxserver/lidarr:nightly-3.1.6.5078-ls218@sha256:564dc9c929f605746bdbe342fe10ac38dd94f47aa38c283df50ec8eb68b6f3db
     container_name: lidarr
     restart: unless-stopped
     networks:
@@ -249,7 +249,7 @@ services:
 
   gluetun: #VPN for slskd only (phase 2): AirVPN WireGuard device "slskd" with a forwarded port
     # The UDM "downloads-to-airvpn" route stays paused: it can't pass an inbound port to slskd.
-    image: qmcgaw/gluetun:v3.41.3@sha256:fa19cc76b2af13d57a8d3dc3066f2ada061b1c761b8aecf989b3877c0486e027@sha256:fa19cc76b2af13d57a8d3dc3066f2ada061b1c761b8aecf989b3877c0486e027
+    image: qmcgaw/gluetun:v3.41.3@sha256:fa19cc76b2af13d57a8d3dc3066f2ada061b1c761b8aecf989b3877c0486e027
     container_name: gluetun
     restart: unless-stopped
     cap_add:
@@ -280,7 +280,7 @@ services:
       - "traefik.http.services.slskd.loadbalancer.server.port=5030"
 
   slskd: #Soulseek client (phase 2), all traffic through gluetun
-    image: slskd/slskd:0.26.0@sha256:ecd4026d4f8fb504e2cc55323efa2c1f5b56d20d3686b018249cc36b48ea17a6@sha256:ecd4026d4f8fb504e2cc55323efa2c1f5b56d20d3686b018249cc36b48ea17a6
+    image: slskd/slskd:0.26.0@sha256:ecd4026d4f8fb504e2cc55323efa2c1f5b56d20d3686b018249cc36b48ea17a6
     container_name: slskd
     restart: unless-stopped
     user: "${PUID}:${PGID}"

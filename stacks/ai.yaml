@@ -15,7 +15,7 @@ networks:
 services:
   # Speech-to-text (Wyoming) on the GPU
   whisper:
-    image: lscr.io/linuxserver/faster-whisper:gpu-v3.11.1-ls83@sha256:80f1f13b19b0981c8905340d291d20e6ce45adec7a058ea756ef2953c316a6cd-v3.11.1-ls83@sha256:80f1f13b19b0981c8905340d291d20e6ce45adec7a058ea756ef2953c316a6cd
+    image: lscr.io/linuxserver/faster-whisper:gpu-v3.11.1-ls83@sha256:80f1f13b19b0981c8905340d291d20e6ce45adec7a058ea756ef2953c316a6cd
     container_name: whisper
     restart: unless-stopped
     runtime: nvidia
