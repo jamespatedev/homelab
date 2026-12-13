@@ -20,7 +20,7 @@ x-app-version: f798deb
 # To turn them on, delete those profile lines (here and in media.yaml) and push.
 services:
   music-assistant:
-    image: ghcr.io/music-assistant/server:latest
+    image: ghcr.io/music-assistant/server:2.10.16@sha256:438e425a7490754c6319e7fbacbbd409680922e22a10a991c6b4425101f9c3f6
     container_name: music-assistant
     restart: unless-stopped
     networks:
@@ -117,7 +117,7 @@ services:
       - DRY_RUN=false # live since 2026-10-01 after a checked manual ingest run
 
   musicflow-web: # dashboard: inbox by source, keep rate per source, activity (inbox.<domain>)
-    image: nginx:alpine
+    image: nginx:1.31.11-alpine@sha256:05bbdd396baa23e1a0d84ea5d8794b5fc2ff3f1039570159041fd859d7fec96e
     container_name: musicflow-web
     restart: unless-stopped
     networks:

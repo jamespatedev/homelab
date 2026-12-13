@@ -11,7 +11,7 @@ x-app-version: 5
 
 services:
   pgadmin:
-    image: dpage/pgadmin4:latest
+    image: dpage/pgadmin4:9.20.0@sha256:be5b963a2c81bef2aef121e88d0258842b9594f096d83eb95ab6b11f071e1077
     container_name: pgadmin
     restart: unless-stopped
     networks:
@@ -37,7 +37,7 @@ services:
   # Keeps the UDM WireGuard VPN endpoint hostname (DNS-only record) pointed at the home IP.
   # Not needed for the Cloudflare tunnel; only for things reached directly on the WAN IP.
   dyndns:
-    image: qmcgaw/ddns-updater
+    image: qmcgaw/ddns-updater@sha256:62c3d69566395999565e07ad009feccd1800bde05a64492c30b7171cfbaafa7c # digest only: :latest build newer than the last release tag v2.10.0
     container_name: dyndns
     restart: unless-stopped
     environment:
@@ -67,7 +67,7 @@ services:
       - "traefik.http.services.dyndns.loadbalancer.server.scheme=http"
     
   postgres:
-    image: postgres:18-trixie # pin major + Debian base: a major bump needs dump/restore, a base change needs a REINDEX
+    image: postgres:18.7-trixie@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 # pin major + Debian base: a major bump needs dump/restore, a base change needs a REINDEX
     container_name: postgres
     networks:
       vlan-private:
@@ -94,7 +94,7 @@ services:
   # Pocket ID: passkey-only OIDC login (id.<domain>). First run: open https://id.<domain>/setup and register a passkey
   # (that account is the admin). Clients so far: Immich (stacks/photos.yaml).
   pocket-id:
-    image: ghcr.io/pocket-id/pocket-id:v2 # tracks v2.x
+    image: ghcr.io/pocket-id/pocket-id:v2.19.3@sha256:189e03bb73bb86d7108fe81cbe2237c408cff2176b14cd7a39cc12a2ee8b2762 # v2.x; a major bump is deliberate
     container_name: pocket-id
     restart: unless-stopped
     networks:
@@ -124,7 +124,7 @@ services:
   # First start: `docker logs tailscale` prints a login URL. Then in the admin console approve the subnet route
   # and disable key expiry for this machine.
   tailscale:
-    image: tailscale/tailscale:stable
+    image: tailscale/tailscale:v1.104.7@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4
     container_name: tailscale
     hostname: homelab
     restart: unless-stopped
@@ -150,7 +150,7 @@ services:
       - "traefik.enable=false"
 
   cloudflared:
-    image: cloudflare/cloudflared:latest
+    image: cloudflare/cloudflared:2026.12.0@sha256:cfe98613e211b393c5dd7dfd7adc4d302a16d87d7601b5f193edf343cc1e0254
     container_name: cloudflared
     restart: unless-stopped
     # Internet-facing: only on the downloads VLAN, next to the one public app (Seerr).

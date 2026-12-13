@@ -15,7 +15,7 @@ networks:
 services:
   # Speech-to-text (Wyoming) on the GPU
   whisper:
-    image: lscr.io/linuxserver/faster-whisper:gpu
+    image: lscr.io/linuxserver/faster-whisper:gpu-v3.11.1-ls83@sha256:80f1f13b19b0981c8905340d291d20e6ce45adec7a058ea756ef2953c316a6cd-v3.11.1-ls83@sha256:80f1f13b19b0981c8905340d291d20e6ce45adec7a058ea756ef2953c316a6cd
     container_name: whisper
     restart: unless-stopped
     runtime: nvidia
@@ -38,7 +38,7 @@ services:
   # Main voice: Chatterbox Turbo (350M, voice cloning, [laugh]-style tags) on the GPU.
   # Blackwell build (cu128). Default config already uses repo_id chatterbox-turbo and built-in voices.
   chatterbox:
-    image: ghcr.io/devnen/chatterbox-tts-server:main-cu128
+    image: ghcr.io/devnen/chatterbox-tts-server:sha-915ae28-cu128@sha256:bdf8f7050e9b68aac9a80204666e9a6713c39a8ddc1eb1fdc5544e65b31edc12 # no release tags, only commit builds
     container_name: chatterbox
     restart: unless-stopped
     runtime: nvidia
@@ -57,7 +57,7 @@ services:
       - /mnt/user/appdata/chatterbox/reference_audio:/app/reference_audio # clips for voice cloning
 
   tts-chatterbox:
-    image: ghcr.io/roryeckel/wyoming_openai:latest
+    image: ghcr.io/roryeckel/wyoming_openai:0.11.0@sha256:5acc37723ee9423306dfb9e5a03b03065a5a32242260cf073d1fadbfa669b628
     container_name: tts-chatterbox
     restart: unless-stopped
     depends_on:
@@ -79,14 +79,14 @@ services:
 
   # Comparison / fallback voice: Kokoro on CPU (costs no VRAM). Move to the GPU image if it wins.
   kokoro:
-    image: ghcr.io/remsky/kokoro-fastapi-cpu:latest
+    image: ghcr.io/remsky/kokoro-fastapi-cpu:v0.10.0@sha256:f54c5960c2b9387f6349080a9944f8bc7e8cdb98a4ef9238cb0b0f9ff9795f44
     container_name: kokoro
     restart: unless-stopped
     networks:
       - voice
 
   tts-kokoro:
-    image: ghcr.io/roryeckel/wyoming_openai:latest
+    image: ghcr.io/roryeckel/wyoming_openai:0.11.0@sha256:5acc37723ee9423306dfb9e5a03b03065a5a32242260cf073d1fadbfa669b628
     container_name: tts-kokoro
     restart: unless-stopped
     depends_on:
@@ -106,7 +106,7 @@ services:
   # Local LLM: HA conversation agent (thinking off) + AI Task agent (thinking on), one resident model.
   # Unauthenticated API: br0 only. Model: gemma4:26b-a4b-it-qat (pull after first start).
   ollama:
-    image: ollama/ollama:latest
+    image: ollama/ollama:0.40.22@sha256:d7edb5650ebf7affccf385e66c64dd65c73bb4d49b8d56f9d1250f5873ffcc06
     container_name: ollama
     restart: unless-stopped
     runtime: nvidia
@@ -131,7 +131,7 @@ services:
   # TTS-generated samples of the phrase, plus optional real recordings uploaded in the UI. Blackwell image because
   # the RTX PRO 4000 is sm_120. One-off tool; stop it when not training (it grabs VRAM alongside Ollama).
   wakeword-trainer:
-    image: ghcr.io/tatertotterson/microwakeword:v17-blackwell
+    image: ghcr.io/tatertotterson/microwakeword:v17-blackwell@sha256:255be6fb2ec2d872eb1cdfcf202debe86adb207f182afe84d0b6771bd6ba0322
     container_name: wakeword-trainer
     restart: unless-stopped
     runtime: nvidia

@@ -10,7 +10,7 @@ networks:
 x-app-version: 3b56489-2
 services:
   homeassistant:
-    image: ghcr.io/home-assistant/home-assistant:stable
+    image: ghcr.io/home-assistant/home-assistant:2026.12.2@sha256:03c0f60f78b6957be16883a996aca11ba3b8bb9cdde4110e6f926a85cdcb2c6d
     container_name: homeassistant
     privileged: true
     networks:
@@ -41,7 +41,7 @@ services:
   mosquitto: # MQTT broker for Home Assistant <-> AWTRIX (Ulanzi clock on the IoT VLAN). Both VLANs: HA talks to
     # 192.168.1.31, the clock to 192.168.40.31. Users come from MQTT_USER/MQTT_PASS in .env (password file is
     # regenerated at every start). HA: Settings > Integrations > MQTT > broker 192.168.1.31. Config: appdata/mosquitto.
-    image: eclipse-mosquitto:2.0
+    image: eclipse-mosquitto:2.0.23@sha256:6a332cc7a8dbe011cbc076180cbb76b37c6f0f55809682ea08e7980ef0112ad9
     container_name: mosquitto
     restart: unless-stopped
     networks:
