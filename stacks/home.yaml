@@ -7,7 +7,7 @@ networks:
 
 # mta-trains is built from apps/mta. Komodo's "Deploy on push" only redeploys a stack whose compose file changed, so after
 # changing apps/mta bump x-app-version in the same commit.
-x-app-version: 3b56489-3
+x-app-version: 3b56489-4
 services:
   homeassistant:
     image: ghcr.io/home-assistant/home-assistant:2026.12.2@sha256:03c0f60f78b6957be16883a996aca11ba3b8bb9cdde4110e6f926a85cdcb2c6d
