@@ -166,6 +166,27 @@ services:
       - "traefik.http.routers.bazarr.middlewares=ipallowlist" # no app login (External); LAN + VPN only
       - "traefik.http.services.bazarr.loadbalancer.passHostHeader=true"
       - "traefik.http.services.bazarr.loadbalancer.server.scheme=http"
+
+  houndarr: #backlog searcher: slowly searches Sonarr/Radarr/Lidarr for missing and below-cutoff items (the *arrs only watch RSS for new releases)
+    image: ghcr.io/av1155/houndarr:v1.14.0@sha256:a6c3ae077570efc837795b6acceaab27311db2f6e52fc73b1673e10f4d9a9dab
+    container_name: houndarr
+    restart: unless-stopped
+    networks:
+      vlan-downloads:
+        ipv4_address: 192.168.60.70
+    volumes:
+      - /mnt/user/appdata/houndarr:/data # *arr URLs and API keys are entered in its UI and live here
+    environment:
+      - TZ=${TZ}
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - HOUNDARR_SECURE_COOKIES=true # served over HTTPS by Traefik
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.houndarr.rule=Host(`backlog.${DOMAIN}`)"
+      - "traefik.http.routers.houndarr.entrypoints=websecure"
+      - "traefik.http.services.houndarr.loadbalancer.server.port=8877"
+      - "traefik.http.routers.houndarr.middlewares=ipallowlist" # has its own login too; LAN + VPN only
   
   seerr: #requests (successor to the archived Overseerr; migrated its config in place)
     image: ghcr.io/seerr-team/seerr:v3.5.2@sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2

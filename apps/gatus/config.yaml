@@ -74,6 +74,7 @@ endpoints:
   - { name: soulseek, url: "https://soulseek.${DOMAIN}", <<: *web }
   - { name: youtube, url: "https://youtube.${DOMAIN}", <<: *web }
   - { name: lidarr, url: "https://albums.${DOMAIN}", <<: *web }
+  - { name: houndarr, url: "https://backlog.${DOMAIN}", <<: *web }
   - { name: navidrome, url: "https://listen.${DOMAIN}", <<: *web }
   - { name: musicflow inbox, url: "https://inbox.${DOMAIN}", <<: *web }
   - { name: open webui, url: "https://chat.${DOMAIN}", <<: *web }
