@@ -15,7 +15,7 @@ networks:
 services:
   # Speech-to-text (Wyoming) on the GPU
   whisper:
-    image: lscr.io/linuxserver/faster-whisper:gpu-v3.11.1-ls83@sha256:80f1f13b19b0981c8905340d291d20e6ce45adec7a058ea756ef2953c316a6cd
+    image: lscr.io/linuxserver/faster-whisper:gpu-v3.13.0-ls86@sha256:8a867cd6f6feeca568a79b6607ca5f04310e1795b00c03f54d07ed7edf64e4fa
     container_name: whisper
     restart: unless-stopped
     runtime: nvidia
@@ -106,7 +106,7 @@ services:
   # Local LLM: HA conversation agent (thinking off) + AI Task agent (thinking on), one resident model.
   # Unauthenticated API: br0 only. Model: gemma4:26b-a4b-it-qat (pull after first start).
   ollama:
-    image: ollama/ollama:0.40.22@sha256:d7edb5650ebf7affccf385e66c64dd65c73bb4d49b8d56f9d1250f5873ffcc06
+    image: ollama/ollama:0.40.25@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d
     container_name: ollama
     restart: unless-stopped
     runtime: nvidia

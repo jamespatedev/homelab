@@ -11,7 +11,7 @@ RUN apt-get update \
  && chmod +x /usr/local/bin/supercronic
 
 # yt-dlp needs a JS runtime for YouTube; the yt-dlp binary itself lives in /config/bin and self-updates daily.
-COPY --from=denoland/deno:bin-2.9.8@sha256:b507583d3c68ba69f3ed2ce5969ae5b8b70f43421c781279c7aea06435263543 /deno /usr/local/bin/deno
+COPY --from=denoland/deno:bin-2.9.9@sha256:74bca2de49326b26819757c96ba4f88a1dc38e4e63e02793a34891a5f5e704b9 /deno /usr/local/bin/deno
 
 COPY requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir -r /app/requirements.txt
