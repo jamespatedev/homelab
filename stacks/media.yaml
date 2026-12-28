@@ -181,12 +181,17 @@ services:
       - PUID=${PUID}
       - PGID=${PGID}
       - HOUNDARR_SECURE_COOKIES=true # served over HTTPS by Traefik
+      # No separate login: Traefik (LAN + VPN only) sets the user header; Houndarr trusts it only from Traefik.
+      - HOUNDARR_AUTH_MODE=proxy
+      - HOUNDARR_AUTH_PROXY_HEADER=Remote-User
+      - HOUNDARR_TRUSTED_PROXIES=192.168.60.2 # Traefik on vlan-downloads (pinned in proxy.yaml)
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.houndarr.rule=Host(`backlog.${DOMAIN}`)"
       - "traefik.http.routers.houndarr.entrypoints=websecure"
       - "traefik.http.services.houndarr.loadbalancer.server.port=8877"
-      - "traefik.http.routers.houndarr.middlewares=ipallowlist" # has its own login too; LAN + VPN only
+      - "traefik.http.routers.houndarr.middlewares=ipallowlist,houndarr-user" # LAN + VPN only, no login
+      - "traefik.http.middlewares.houndarr-user.headers.customrequestheaders.Remote-User=james" # replaces any client-sent value
   
   seerr: #requests (successor to the archived Overseerr; migrated its config in place)
     image: ghcr.io/seerr-team/seerr:v3.5.2@sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2

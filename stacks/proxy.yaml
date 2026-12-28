@@ -22,6 +22,7 @@ services:
         ipv4_address: 192.168.1.2
       vlan-iot:
       vlan-downloads:
+        ipv4_address: 192.168.60.2 # pinned: Houndarr trusts its login header only from this address
       komodo:
     ports:
       - "80:80" 
