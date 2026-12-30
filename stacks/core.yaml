@@ -94,8 +94,9 @@ services:
   # Pocket ID: passkey-only OIDC login (id.<domain>). First run: open https://id.<domain>/setup and register a passkey
   # (that account is the admin). Clients so far: Immich (stacks/photos.yaml).
   pocket-id:
-    image: ghcr.io/pocket-id/pocket-id:v2.19.3@sha256:189e03bb73bb86d7108fe81cbe2237c408cff2176b14cd7a39cc12a2ee8b2762 # v2.x; a major bump is deliberate
+    image: ghcr.io/pocket-id/pocket-id:v3.5.0@sha256:020da8d8b8c851c068fde0aa57940dd4cf85570d0970288fe6b838870b54b72b # v3.x; a major bump is deliberate
     container_name: pocket-id
+    user: "${PUID}:${PGID}" # v3 dropped the PUID/PGID variables; must own data and cache
     restart: unless-stopped
     networks:
       vlan-private:
@@ -105,10 +106,9 @@ services:
       - APP_URL=https://id.${DOMAIN}
       - TRUST_PROXY=true
       - ENCRYPTION_KEY=${POCKET_ID_ENCRYPTION_KEY}
-      - PUID=${PUID}
-      - PGID=${PGID}
     volumes:
       - /mnt/apps/appdata/pocket-id:/app/data # pool path, not /mnt/user (FUSE): SQLite needs real file locking
+      - /mnt/apps/appdata/pocket-id-cache:/app/cache # create it owned by PUID:PGID before the first start; no backup needed
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.pocket-id.rule=Host(`id.${DOMAIN}`)"
