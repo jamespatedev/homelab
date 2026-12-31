@@ -1,3 +1,7 @@
+# recyclarr is built from apps/recyclarr. Komodo's "Deploy on push" only redeploys a stack whose compose file changed, so
+# after changing apps/recyclarr bump x-app-version in the same commit.
+x-app-version: 1
+
 networks:
   vlan-private:
     external: true
@@ -193,6 +197,27 @@ services:
       - "traefik.http.routers.houndarr.middlewares=ipallowlist,houndarr-user" # LAN + VPN only, no login
       - "traefik.http.middlewares.houndarr-user.headers.customrequestheaders.Remote-User=james" # replaces any client-sent value
   
+  recyclarr: #TRaSH Guides custom formats and TV qualities -> Sonarr/Radarr, daily at 4 AM (config: apps/recyclarr, built into the image)
+    build: ../apps/recyclarr
+    image: recyclarr:local
+    pull_policy: build
+    container_name: recyclarr
+    restart: unless-stopped
+    user: "${PUID}:${PGID}" # no PUID/PGID support
+    networks:
+      vlan-downloads:
+        ipv4_address: 192.168.60.73
+    volumes:
+      - /mnt/user/appdata/recyclarr/state:/state # tracks which formats it manages
+      - /mnt/user/appdata/recyclarr/data:/data # logs, guide checkout
+    environment:
+      - TZ=${TZ}
+      - RECYCLARR_API_KEY=${RECYCLARR_API_KEY} # its own API; also used by `docker exec recyclarr recyclarr sync`
+      - SONARR_API_KEY=${SONARR_API_KEY}
+      - RADARR_API_KEY=${RADARR_API_KEY}
+    labels:
+      - "traefik.enable=false"
+
   seerr: #requests (successor to the archived Overseerr; migrated its config in place)
     image: ghcr.io/seerr-team/seerr:v3.5.2@sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2
     container_name: seerr

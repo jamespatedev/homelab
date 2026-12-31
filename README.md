@@ -147,6 +147,7 @@ Validate a stack: `docker compose -f stacks/<stack>.yaml config`
 192.168.60.70 - Houndarr (searches the *arr backlog: missing + below cutoff) - backlog.domain.com  
 192.168.60.71 - musicflow (phase 2, no UI)  
 192.168.60.72 - Winnow website (public via tunnel) - winnow.photos (own zone; mail at Fastmail), winnow.domain.com  
+192.168.60.73 - Recyclarr (TRaSH Guides custom formats -> Sonarr/Radarr, daily; no UI)  
 
 ## Music
 Self-hosted replacement for Spotify discovery, with offline listening on Android. Status: **phase 1** (library + playback).
