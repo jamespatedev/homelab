@@ -1,0 +1,45 @@
+networks:
+  vlan-downloads:
+    external: true
+
+services:
+  # Quotes for website work (private repo jamespatedev/quotes; GitHub Actions builds the image). Two ports: 3000 has only the
+  # clients' private pages, 3001 the admin side. LAN + VPN only for now. To go public, point the Cloudflare tunnel's
+  # quotes.<domain> at http://192.168.60.74:3000, never 3001. The tag is a commit: bump it here to roll out.
+  quotes:
+    image: ghcr.io/jamespatedev/quotes:9f135ef28c7e38e49b83e2055e2d45da19bc92bd
+    container_name: quotes
+    restart: unless-stopped
+    user: "${PUID}:${PGID}"
+    read_only: true
+    tmpfs:
+      - /tmp
+    networks:
+      vlan-downloads:
+        ipv4_address: 192.168.60.74
+    volumes:
+      - /mnt/apps/appdata/quotes:/data # pool path, not /mnt/user (FUSE): SQLite needs real file locking
+      - /mnt/user/appdata/quotes-backup:/backup # nightly copies, 30 kept
+    environment:
+      - TZ=${TZ}
+      - CLIENT_ORIGIN=https://quotes.${DOMAIN}
+      - ADMIN_ORIGIN=https://quotes-admin.${DOMAIN}
+      # Trial with made-up clients only. Before real ones: add a Pocket ID client (callback
+      # https://quotes-admin.<domain>/auth/callback), set the QUOTES_* values in .env and swap this line for the four below.
+      - ADMIN_AUTH=off
+      # - OIDC_ISSUER=https://id.${DOMAIN}
+      # - OIDC_CLIENT_ID=${QUOTES_OIDC_CLIENT_ID}
+      # - OIDC_CLIENT_SECRET=${QUOTES_OIDC_CLIENT_SECRET}
+      # - OIDC_ALLOWED_EMAIL=${QUOTES_ADMIN_EMAIL}
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.quotes.rule=Host(`quotes.${DOMAIN}`)"
+      - "traefik.http.routers.quotes.entrypoints=websecure"
+      - "traefik.http.routers.quotes.middlewares=ipallowlist"
+      - "traefik.http.routers.quotes.service=quotes"
+      - "traefik.http.services.quotes.loadbalancer.server.port=3000"
+      - "traefik.http.routers.quotes-admin.rule=Host(`quotes-admin.${DOMAIN}`)"
+      - "traefik.http.routers.quotes-admin.entrypoints=websecure"
+      - "traefik.http.routers.quotes-admin.middlewares=ipallowlist"
+      - "traefik.http.routers.quotes-admin.service=quotes-admin"
+      - "traefik.http.services.quotes-admin.loadbalancer.server.port=3001"

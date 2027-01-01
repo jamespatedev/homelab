@@ -116,6 +116,19 @@ registry_provider = "ghcr.io" # private image: uses the ghcr.io registry account
 registry_account = "jamesfpate"
 
 [[stack]]
+name = "quotes"
+tags = ["homelab"]
+[stack.config]
+server = "Unraid"
+project_name = "quotes"
+repo = "jamespatedev/homelab"
+branch = "main"
+file_paths = ["stacks/quotes.yaml"]
+additional_env_files = [{ path = "/mnt/user/appdata/env/.env", track = false }]
+registry_provider = "ghcr.io" # private image: uses the ghcr.io registry account in Komodo
+registry_account = "jamesfpate"
+
+[[stack]]
 name = "abyssal"
 tags = ["homelab"]
 [stack.config]
