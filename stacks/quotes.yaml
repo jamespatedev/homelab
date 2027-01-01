@@ -7,7 +7,7 @@ services:
   # clients' private pages, 3001 the admin side. LAN + VPN only for now. To go public, point the Cloudflare tunnel's
   # quotes.<domain> at http://192.168.60.74:3000, never 3001. The tag is a commit: bump it here to roll out.
   quotes:
-    image: ghcr.io/jamespatedev/quotes:762c059723f03c70bcf3bfb066fc16fe7c79f7eb
+    image: ghcr.io/jamespatedev/quotes:90ae1f8b08a0c1241dd77870a4f86780222102d0
     container_name: quotes
     restart: unless-stopped
     user: "${PUID}:${PGID}"
