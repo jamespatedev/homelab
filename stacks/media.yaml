@@ -172,7 +172,7 @@ services:
       - "traefik.http.services.bazarr.loadbalancer.server.scheme=http"
 
   houndarr: #backlog searcher: slowly searches Sonarr/Radarr/Lidarr for missing and below-cutoff items (the *arrs only watch RSS for new releases)
-    image: ghcr.io/av1155/houndarr:v1.14.0@sha256:a6c3ae077570efc837795b6acceaab27311db2f6e52fc73b1673e10f4d9a9dab
+    image: ghcr.io/av1155/houndarr:v1.15.0@sha256:45da73bdf2fcfec89016ace307a456aa84eef154ada36d5d7605a8ec1850c560
     container_name: houndarr
     restart: unless-stopped
     networks:
