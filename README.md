@@ -90,7 +90,7 @@ Validate a stack: `docker compose -f stacks/<stack>.yaml config`
 - IGMP snooping off on main and IoT (multicast discovery reliability).
 - Internal names are per-host UDM local DNS records (A -> 192.168.1.2, Traefik); no wildcard. New Traefik service = add a record.
 - Public DNS also has `*.jamespate.dev -> 192.168.1.2` (Cloudflare, DNS-only), so the internal names resolve on devices whose DNS
-  bypasses the UDM (the work laptop via Zscaler); the address is only reachable on the LAN/VPN. Explicit records (`wg`, `request`, `winnow`) win.
+  bypasses the UDM (the work laptop via Zscaler); the address is only reachable on the LAN/VPN. Explicit records (`wg`, `request`, `winnow`, `quotes`) win.
 - Domain: `jamespate.dev` since 2026-11 (was `jamespate.net`). Cloudflare redirect rules on the jamespate.net zone send
   `<name>.jamespate.net` to `<name>.jamespate.dev` (same path) and the apex/www to `jamespate.dev`, for everyone (the
   `*`, apex and `www` records are proxied placeholders, 192.0.2.1). Traefik also holds a `*.jamespate.net` cert and
@@ -135,7 +135,7 @@ Validate a stack: `docker compose -f stacks/<stack>.yaml config`
 192.168.1.53 - Kokoro text-to-speech (Wyoming :10300, CPU)  
 192.168.1.54 - chat.domain.com  
 192.168.1.42:9120 - Komodo - komodo.domain.com  
-192.168.60.3 - Cloudflare Tunnel (public: request.domain.com -> Seerr, winnow.domain.com and winnow.photos -> Winnow site)  
+192.168.60.3 - Cloudflare Tunnel (public: request.domain.com -> Seerr, winnow.domain.com and winnow.photos -> Winnow site, quotes.domain.com -> Quotes client pages)  
 192.168.60.61 - Prowlarr - indexer.domain.com  
 192.168.60.62 - Sonarr - tv.domain.com  
 192.168.60.63 - Radarr - movies.domain.com  
@@ -149,7 +149,7 @@ Validate a stack: `docker compose -f stacks/<stack>.yaml config`
 192.168.60.71 - musicflow (phase 2, no UI)  
 192.168.60.72 - Winnow website (public via tunnel) - winnow.photos (own zone; mail at Fastmail), winnow.domain.com  
 192.168.60.73 - Recyclarr (TRaSH Guides custom formats -> Sonarr/Radarr, daily; no UI)  
-192.168.60.74 - Quotes (client pages quotes.domain.com, admin quotes-admin.domain.com; LAN + VPN only for now)  
+192.168.60.74 - Quotes (client pages quotes.domain.com, public via tunnel to :3000 only; admin quotes-admin.domain.com, LAN + VPN)  
 
 ## Music
 Self-hosted replacement for Spotify discovery, with offline listening on Android. Status: **phase 1** (library + playback).
